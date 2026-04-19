@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { NgForOf, NgIf } from '@angular/common';
+import { ProductService } from '../services/product.service';
 
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [],
   templateUrl: './products.html',
   styleUrl: './products.css'
 })
@@ -12,21 +11,16 @@ export class Products implements OnInit {
 
   products: any;
 
-  constructor() {}
+  constructor(private productService: ProductService) {}
 
   ngOnInit(): void {
-    this.products = [
-      { id: 1, name: "Computer", price: 2300, selected: true },
-      { id: 2, name: "Printer", price: 1200, selected: false },
-      { id: 3, name: "Smartphone", price: 1100, selected: false }
-    ];
+    this.products = this.productService.getAllProducts();
   }
 
   handleDelete(product: any): void {
-    let v = confirm("Are you sure?");
-    if (v == true){
-          this.products = this.products.filter((p: any) => p.id !== product.id);
-
-      }
+    if (confirm("Are you sure?")) {
+      this.productService.deleteProduct(product);
+      this.products = this.productService.getAllProducts();
+    }
   }
 }
