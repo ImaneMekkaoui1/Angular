@@ -14,13 +14,33 @@ export class Products implements OnInit {
   constructor(private productService: ProductService) {}
 
   ngOnInit(): void {
-    this.products = this.productService.getAllProducts();
+    this.getAllProducts();
+
   }
+  getAllProducts():void {
+    this.productService.getAllProducts().subscribe({
+      next: (resp: any) => {
+        this.products = resp;
+      },
+      error: (err: any) => {
+        console.log(err);
+      }
+    });
+
+    }
 
   handleDelete(product: any): void {
-    if (confirm("Are you sure?")) {
-      this.productService.deleteProduct(product);
-      this.products = this.productService.getAllProducts();
+    let v = confirm("Are you sure?");
+     if(v==true){
+      this.productService.deleteProduct(product).subscribe({
+        next: (value: any) => {
+          this.getAllProducts();
+        },
+        error: (err: any) => {
+          console.log(err);
+        }
+      });
+
     }
   }
 }
